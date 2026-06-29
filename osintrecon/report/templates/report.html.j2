@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT recon report - {{ result.domain }}</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #1a2027; --border: #2a323c; --fg: #e6edf3;
+    --muted: #8b949e; --accent: #4493f8; --good: #3fb950; --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 28px 32px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #161b22, #0f1419);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header .domain { color: var(--accent); }
+  header .meta { color: var(--muted); font-size: 13px; }
+  main { padding: 24px 32px; max-width: 1100px; margin: 0 auto; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 18px; min-width: 120px;
+  }
+  .card .n { font-size: 26px; font-weight: 700; }
+  .card .l { color: var(--muted); font-size: 12px; text-transform: uppercase;
+    letter-spacing: .04em; }
+  section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px; margin-bottom: 20px;
+  }
+  section h2 { margin: 0 0 14px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border);
+    vertical-align: top; word-break: break-word; }
+  th { color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .badge {
+    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted); margin-right: 4px;
+  }
+  .badge.crtsh { color: var(--accent); border-color: var(--accent); }
+  .badge.virustotal { color: var(--warn); border-color: var(--warn); }
+  .kv td:first-child { color: var(--muted); width: 200px; }
+  .empty { color: var(--muted); font-style: italic; }
+  .err { color: var(--bad); }
+  .skip { color: var(--warn); }
+  footer { padding: 18px 32px; color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <h1>OSINT reconnaissance report &mdash; <span class="domain">{{ result.domain }}</span></h1>
+  <div class="meta">
+    Started {{ result.started_at.isoformat() }}
+    {%- if result.duration_seconds is not none %} &middot; took {{ '%.1f'|format(result.duration_seconds) }}s{% endif %}
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="n">{{ result.subdomains|length }}</div><div class="l">Subdomains</div></div>
+    <div class="card"><div class="n">{{ result.certificates|length }}</div><div class="l">Certificates</div></div>
+    <div class="card"><div class="n">{{ result.shodan|length }}</div><div class="l">Shodan hosts</div></div>
+    <div class="card"><div class="n">{{ (result.dns.a|length if result.dns else 0) }}</div><div class="l">A records</div></div>
+    <div class="card"><div class="n">{{ errors|length }}</div><div class="l">Errors</div></div>
+  </div>
+
+  <section>
+    <h2>DNS records</h2>
+    {% if result.dns and not result.dns.is_empty() %}
+    <table class="kv">
+      {% for label, values in [
+        ('A', result.dns.a), ('AAAA', result.dns.aaaa), ('MX', result.dns.mx),
+        ('NS', result.dns.ns), ('TXT', result.dns.txt), ('CNAME', result.dns.cname),
+        ('SOA', result.dns.soa)] %}
+        {% if values %}
+        <tr><td>{{ label }}</td><td>{% for v in values %}<code>{{ v }}</code><br>{% endfor %}</td></tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No DNS records collected.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>WHOIS</h2>
+    {% if result.whois %}
+    <table class="kv">
+      <tr><td>Registrar</td><td>{{ result.whois.registrar or '-' }}</td></tr>
+      <tr><td>Created</td><td>{{ result.whois.creation_date.isoformat() if result.whois.creation_date else '-' }}</td></tr>
+      <tr><td>Updated</td><td>{{ result.whois.updated_date.isoformat() if result.whois.updated_date else '-' }}</td></tr>
+      <tr><td>Expires</td><td>{{ result.whois.expiration_date.isoformat() if result.whois.expiration_date else '-' }}</td></tr>
+      <tr><td>Name servers</td><td>{% for ns in result.whois.name_servers %}<code>{{ ns }}</code><br>{% else %}-{% endfor %}</td></tr>
+      <tr><td>Emails</td><td>{% for e in result.whois.emails %}{{ e }}<br>{% else %}-{% endfor %}</td></tr>
+      <tr><td>Status</td><td>{% for s in result.whois.status %}{{ s }}<br>{% else %}-{% endfor %}</td></tr>
+    </table>
+    {% else %}<p class="empty">No WHOIS data collected.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Subdomains ({{ result.subdomains|length }})</h2>
+    {% if result.subdomains %}
+    <table>
+      <tr><th>Name</th><th>Sources</th><th>Resolved IPs</th></tr>
+      {% for sub in result.subdomains %}
+      <tr>
+        <td><code>{{ sub.name }}</code></td>
+        <td>{% for s in sub.sources|sort %}<span class="badge {{ s }}">{{ s }}</span>{% endfor %}</td>
+        <td>{% for ip in sub.resolved_ips %}<code>{{ ip }}</code> {% else %}-{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No subdomains found.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Certificates ({{ result.certificates|length }})</h2>
+    {% if result.certificates %}
+    <table>
+      <tr><th>ID</th><th>Common name</th><th>Issuer</th><th>Not before</th><th>Not after</th></tr>
+      {% for cert in result.certificates %}
+      <tr>
+        <td><code>{{ cert.id if cert.id is not none else '-' }}</code></td>
+        <td><code>{{ cert.common_name or '-' }}</code></td>
+        <td>{{ cert.issuer or '-' }}</td>
+        <td>{{ cert.not_before or '-' }}</td>
+        <td>{{ cert.not_after or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No certificates found.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Shodan hosts ({{ result.shodan|length }})</h2>
+    {% if result.shodan %}
+    <table>
+      <tr><th>IP</th><th>Org</th><th>OS</th><th>Ports</th><th>Vulns</th></tr>
+      {% for host in result.shodan %}
+      <tr>
+        <td><code>{{ host.ip }}</code></td>
+        <td>{{ host.org or '-' }}</td>
+        <td>{{ host.os or '-' }}</td>
+        <td>{% for p in host.ports %}<code>{{ p }}</code> {% else %}-{% endfor %}</td>
+        <td class="{{ 'bad' if host.vulns else '' }}">{% for v in host.vulns %}<code>{{ v }}</code> {% else %}-{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No Shodan host data (no key, or no indexed hosts).</p>{% endif %}
+  </section>
+
+  {% if errors or skipped %}
+  <section>
+    <h2>Source notes</h2>
+    <table>
+      <tr><th>Source</th><th>Status</th><th>Detail</th></tr>
+      {% for e in errors %}
+      <tr><td>{{ e.source }}</td><td class="err">error</td><td>{{ e.message }}</td></tr>
+      {% endfor %}
+      {% for s in skipped %}
+      <tr><td>{{ s.source }}</td><td class="skip">skipped</td><td>{{ s.message }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endif %}
+</main>
+<footer>
+  Generated by osintrecon &middot; For authorized, educational use only.
+  Run only against assets you own or are permitted to test.
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osintrecon"
+version = "0.1.0"
+description = "Educational OSINT reconnaissance tool: subdomains, DNS, WHOIS, certificate transparency and host data with unified HTML/JSON reports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "bastian.red" }]
+keywords = ["osint", "recon", "dns", "whois", "subdomains", "security"]
+dependencies = [
+    "typer==0.26.8",
+    "rich==15.0.0",
+    "requests==2.34.2",
+    "dnspython==2.8.0",
+    "python-whois==0.9.6",
+    "shodan==1.31.0",
+    "Jinja2==3.1.6",
+    "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "responses==0.26.1"]
+
+[project.scripts]
+osintrecon = "osintrecon.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["osintrecon*"]
+
+[tool.setuptools.package-data]
+"osintrecon.report" = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

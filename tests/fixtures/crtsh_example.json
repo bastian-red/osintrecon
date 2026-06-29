@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1001,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "example.com",
+    "name_value": "example.com\nwww.example.com",
+    "not_before": "2025-01-01T00:00:00",
+    "not_after": "2025-04-01T00:00:00"
+  },
+  {
+    "id": 1002,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "*.example.com",
+    "name_value": "*.example.com\napi.example.com\nwww.example.com",
+    "not_before": "2025-02-01T00:00:00",
+    "not_after": "2025-05-01T00:00:00"
+  },
+  {
+    "id": 1003,
+    "issuer_name": "C=US, O=Other CA, CN=X",
+    "common_name": "unrelated.org",
+    "name_value": "unrelated.org\nmail.example.com",
+    "not_before": "2025-02-10T00:00:00",
+    "not_after": "2025-05-10T00:00:00"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "data": [
+    {"id": "www.example.com", "type": "domain"},
+    {"id": "api.example.com", "type": "domain"}
+  ],
+  "links": {"next": "https://www.virustotal.com/api/v3/domains/example.com/subdomains?cursor=PAGE2"},
+  "meta": {"cursor": "PAGE2"}
+}

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT recon report - example.com</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #1a2027; --border: #2a323c; --fg: #e6edf3;
+    --muted: #8b949e; --accent: #4493f8; --good: #3fb950; --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 28px 32px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #161b22, #0f1419);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header .domain { color: var(--accent); }
+  header .meta { color: var(--muted); font-size: 13px; }
+  main { padding: 24px 32px; max-width: 1100px; margin: 0 auto; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 18px; min-width: 120px;
+  }
+  .card .n { font-size: 26px; font-weight: 700; }
+  .card .l { color: var(--muted); font-size: 12px; text-transform: uppercase;
+    letter-spacing: .04em; }
+  section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px; margin-bottom: 20px;
+  }
+  section h2 { margin: 0 0 14px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border);
+    vertical-align: top; word-break: break-word; }
+  th { color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .badge {
+    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted); margin-right: 4px;
+  }
+  .badge.crtsh { color: var(--accent); border-color: var(--accent); }
+  .badge.virustotal { color: var(--warn); border-color: var(--warn); }
+  .kv td:first-child { color: var(--muted); width: 200px; }
+  .empty { color: var(--muted); font-style: italic; }
+  .err { color: var(--bad); }
+  .skip { color: var(--warn); }
+  footer { padding: 18px 32px; color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <h1>OSINT reconnaissance report &mdash; <span class="domain">example.com</span></h1>
+  <div class="meta">
+    Started 2026-06-26T20:35:00.330450+00:00 &middot; took 2.6s
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="n">6</div><div class="l">Subdomains</div></div>
+    <div class="card"><div class="n">69</div><div class="l">Certificates</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Shodan hosts</div></div>
+    <div class="card"><div class="n">2</div><div class="l">A records</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Errors</div></div>
+  </div>
+
+  <section>
+    <h2>DNS records</h2>
+    
+    <table class="kv">
+      
+        
+        <tr><td>A</td><td><code>104.20.23.154</code><br><code>172.66.147.243</code><br></td></tr>
+        
+      
+        
+        <tr><td>AAAA</td><td><code>2606:4700:10::6814:179a</code><br><code>2606:4700:10::ac42:93f3</code><br></td></tr>
+        
+      
+        
+        <tr><td>MX</td><td><code>0 .</code><br></td></tr>
+        
+      
+        
+        <tr><td>NS</td><td><code>elliott.ns.cloudflare.com.</code><br><code>hera.ns.cloudflare.com.</code><br></td></tr>
+        
+      
+        
+        <tr><td>TXT</td><td><code>_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9</code><br><code>v=spf1 -all</code><br></td></tr>
+        
+      
+        
+      
+        
+        <tr><td>SOA</td><td><code>elliott.ns.cloudflare.com. dns.cloudflare.com. 2407636105 10000 2400 604800 1800</code><br></td></tr>
+        
+      
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>WHOIS</h2>
+    
+    <table class="kv">
+      <tr><td>Registrar</td><td>RESERVED-Internet Assigned Numbers Authority</td></tr>
+      <tr><td>Created</td><td>1995-08-14T04:00:00+00:00</td></tr>
+      <tr><td>Updated</td><td>2026-01-16T18:26:50+00:00</td></tr>
+      <tr><td>Expires</td><td>2026-08-13T04:00:00+00:00</td></tr>
+      <tr><td>Name servers</td><td><code>elliott.ns.cloudflare.com</code><br><code>hera.ns.cloudflare.com</code><br></td></tr>
+      <tr><td>Emails</td><td>-</td></tr>
+      <tr><td>Status</td><td>clientdeleteprohibited https://icann.org/epp#clientdeleteprohibited<br>clienttransferprohibited https://icann.org/epp#clienttransferprohibited<br>clientupdateprohibited https://icann.org/epp#clientupdateprohibited<br></td></tr>
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>Subdomains (6)</h2>
+    
+    <table>
+      <tr><th>Name</th><th>Sources</th><th>Resolved IPs</th></tr>
+      
+      <tr>
+        <td><code>dev.example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td>-</td>
+      </tr>
+      
+      <tr>
+        <td><code>example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td><code>104.20.23.154</code> <code>172.66.147.243</code> </td>
+      </tr>
+      
+      <tr>
+        <td><code>m.example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td>-</td>
+      </tr>
+      
+      <tr>
+        <td><code>products.example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td>-</td>
+      </tr>
+      
+      <tr>
+        <td><code>support.example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td>-</td>
+      </tr>
+      
+      <tr>
+        <td><code>www.example.com</code></td>
+        <td><span class="badge crtsh">crtsh</span></td>
+        <td><code>104.20.23.154</code> <code>172.66.147.243</code> </td>
+      </tr>
+      
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>Certificates (69)</h2>
+    
+    <table>
+      <tr><th>ID</th><th>Common name</th><th>Issuer</th><th>Not before</th><th>Not after</th></tr>
+      
+      <tr>
+        <td><code>34083306</code></td>
+        <td><code>*.hosted.jivesoftware.com</code></td>
+        <td>emailAddress=pki_admin@sungard.com, O=SunGard Availability Services, CN=SAS Public CA v1</td>
+        <td>2010-09-02T16:36:49</td>
+        <td>2011-10-01T16:31:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>34001389</code></td>
+        <td><code>*.uat3.hosted.jivesoftware.com</code></td>
+        <td>emailAddress=pki_admin@sungard.com, O=SunGard Availability Services, CN=SAS Public CA v1</td>
+        <td>2010-09-02T16:37:43</td>
+        <td>2011-10-01T16:32:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>5857507</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert SHA2 High Assurance Server CA</td>
+        <td>2014-11-06T00:00:00</td>
+        <td>2015-11-13T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>24560621</code></td>
+        <td><code>www.example.com</code></td>
+        <td>C=US, O="thawte, Inc.", CN=thawte SSL CA - G2</td>
+        <td>2016-07-14T00:00:00</td>
+        <td>2017-07-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>24564717</code></td>
+        <td><code>www.example.com</code></td>
+        <td>C=US, O="thawte, Inc.", CN=thawte SSL CA - G2</td>
+        <td>2016-07-14T00:00:00</td>
+        <td>2017-07-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>24558997</code></td>
+        <td><code>www.example.com</code></td>
+        <td>C=US, O=Symantec Corporation, OU=Symantec Trust Network, CN=Symantec Class 3 Secure Server CA - G4</td>
+        <td>2016-07-14T00:00:00</td>
+        <td>2018-07-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>24560643</code></td>
+        <td><code>*.example.com</code></td>
+        <td>C=US, O="thawte, Inc.", CN=thawte SSL CA - G2</td>
+        <td>2016-07-14T00:00:00</td>
+        <td>2018-07-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>10557607</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert SHA2 High Assurance Server CA</td>
+        <td>2015-11-03T00:00:00</td>
+        <td>2018-11-28T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>984858191</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert SHA2 Secure Server CA</td>
+        <td>2018-11-28T00:00:00</td>
+        <td>2020-12-02T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>987119772</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert SHA2 Secure Server CA</td>
+        <td>2018-11-28T00:00:00</td>
+        <td>2020-12-02T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>2854374595</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert SHA2 Secure Server CA</td>
+        <td>2018-11-28T00:00:00</td>
+        <td>2020-12-02T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>2854374664</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert SHA2 Secure Server CA</td>
+        <td>2018-11-28T00:00:00</td>
+        <td>2020-12-02T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>2854376823</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert SHA2 Secure Server CA</td>
+        <td>2018-11-28T00:00:00</td>
+        <td>2020-12-02T12:00:00</td>
+      </tr>
+      
+      <tr>
+        <td><code>3692510597</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2020-11-24T00:00:00</td>
+        <td>2021-12-25T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>3704614715</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2020-11-24T00:00:00</td>
+        <td>2021-12-25T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>5771467708</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2021-12-10T00:00:00</td>
+        <td>2022-12-09T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>5813209289</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2021-12-10T00:00:00</td>
+        <td>2022-12-09T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>6342480680</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2022-03-14T00:00:00</td>
+        <td>2023-03-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>6359075900</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2022-03-14T00:00:00</td>
+        <td>2023-03-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>8396709327</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2023-01-13T00:00:00</td>
+        <td>2024-02-13T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>8913351873</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert TLS RSA SHA256 2020 CA1</td>
+        <td>2023-01-13T00:00:00</td>
+        <td>2024-02-13T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>11920382870</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1</td>
+        <td>2024-01-30T00:00:00</td>
+        <td>2025-03-01T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>12337892544</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1</td>
+        <td>2024-01-30T00:00:00</td>
+        <td>2025-03-01T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16488405627</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA</td>
+        <td>2025-01-27T00:00:00</td>
+        <td>2025-04-28T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16488405764</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA</td>
+        <td>2025-01-27T00:00:00</td>
+        <td>2025-04-28T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16231429270</code></td>
+        <td><code>*.example.com</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1</td>
+        <td>2025-01-15T00:00:00</td>
+        <td>2026-01-15T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16417331563</code></td>
+        <td><code>*.example.com</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1</td>
+        <td>2025-01-15T00:00:00</td>
+        <td>2026-01-15T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16228519060</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1</td>
+        <td>2025-01-14T00:00:00</td>
+        <td>2026-02-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16233306772</code></td>
+        <td><code>www.example.org</code></td>
+        <td>C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1</td>
+        <td>2025-01-14T00:00:00</td>
+        <td>2026-02-14T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16593729128</code></td>
+        <td><code>*.example.com</code></td>
+        <td>C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA</td>
+        <td>2025-02-07T00:00:00</td>
+        <td>2026-03-10T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>16593729744</code></td>
+        <td><code>*.example.com</code></td>
+        <td>C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA</td>
+        <td>2025-02-07T00:00:00</td>
+        <td>2026-03-10T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>23163376071</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2025-12-16T00:00:00</td>
+        <td>2026-03-16T16:12:36</td>
+      </tr>
+      
+      <tr>
+        <td><code>23163377090</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2025-12-16T00:00:00</td>
+        <td>2026-03-16T16:12:36</td>
+      </tr>
+      
+      <tr>
+        <td><code>23161382777</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2025-12-16T18:50:39</td>
+        <td>2026-03-16T18:32:44</td>
+      </tr>
+      
+      <tr>
+        <td><code>23162233266</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2025-12-16T19:39:32</td>
+        <td>2026-03-16T18:32:44</td>
+      </tr>
+      
+      <tr>
+        <td><code>23162254495</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2025-12-16T18:50:39</td>
+        <td>2026-03-16T18:32:44</td>
+      </tr>
+      
+      <tr>
+        <td><code>23162254871</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2025-12-16T19:39:32</td>
+        <td>2026-03-16T18:32:44</td>
+      </tr>
+      
+      <tr>
+        <td><code>23164227256</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2025-12-16T00:00:00</td>
+        <td>2026-03-16T20:59:52</td>
+      </tr>
+      
+      <tr>
+        <td><code>23164227397</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2025-12-16T00:00:00</td>
+        <td>2026-03-16T20:59:52</td>
+      </tr>
+      
+      <tr>
+        <td><code>24388621035</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2026-02-13T18:50:59</td>
+        <td>2026-05-14T18:57:50</td>
+      </tr>
+      
+      <tr>
+        <td><code>24388670716</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2026-02-13T18:53:48</td>
+        <td>2026-05-14T18:57:50</td>
+      </tr>
+      
+      <tr>
+        <td><code>24388692987</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2026-02-13T18:53:48</td>
+        <td>2026-05-14T18:57:50</td>
+      </tr>
+      
+      <tr>
+        <td><code>24388693116</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2026-02-13T18:50:59</td>
+        <td>2026-05-14T18:57:50</td>
+      </tr>
+      
+      <tr>
+        <td><code>24396247561</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T01:57:36</td>
+      </tr>
+      
+      <tr>
+        <td><code>24396255007</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T01:57:36</td>
+      </tr>
+      
+      <tr>
+        <td><code>24397120994</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T02:59:32</td>
+      </tr>
+      
+      <tr>
+        <td><code>24397121046</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T02:59:32</td>
+      </tr>
+      
+      <tr>
+        <td><code>24397388699</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T03:35:45</td>
+      </tr>
+      
+      <tr>
+        <td><code>24397389999</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2026-02-14T00:00:00</td>
+        <td>2026-05-15T03:35:45</td>
+      </tr>
+      
+      <tr>
+        <td><code>25371934590</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O="CLOUDFLARE, INC.", CN=Cloudflare TLS Issuing RSA CA 1</td>
+        <td>2026-04-02T21:17:13</td>
+        <td>2026-07-01T21:24:45</td>
+      </tr>
+      
+      <tr>
+        <td><code>25401552009</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O="CLOUDFLARE, INC.", CN=Cloudflare TLS Issuing RSA CA 1</td>
+        <td>2026-04-02T21:17:13</td>
+        <td>2026-07-01T21:24:45</td>
+      </tr>
+      
+      <tr>
+        <td><code>25342399799</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O="CLOUDFLARE, INC.", CN=Cloudflare TLS Issuing ECC CA 1</td>
+        <td>2026-04-02T21:18:57</td>
+        <td>2026-07-01T21:24:46</td>
+      </tr>
+      
+      <tr>
+        <td><code>25372043028</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O="CLOUDFLARE, INC.", CN=Cloudflare TLS Issuing ECC CA 1</td>
+        <td>2026-04-02T21:18:57</td>
+        <td>2026-07-01T21:24:46</td>
+      </tr>
+      
+      <tr>
+        <td><code>25916253955</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-04-15T00:00:00</td>
+        <td>2026-07-14T21:13:19</td>
+      </tr>
+      
+      <tr>
+        <td><code>25916253962</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36</td>
+        <td>2026-04-15T00:00:00</td>
+        <td>2026-07-14T21:13:19</td>
+      </tr>
+      
+      <tr>
+        <td><code>25916429815</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2026-04-15T00:00:00</td>
+        <td>2026-07-14T21:16:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>25916432092</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36</td>
+        <td>2026-04-15T00:00:00</td>
+        <td>2026-07-14T21:16:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>26786991078</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2026-05-31T21:39:00</td>
+        <td>2026-08-29T21:41:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>26786991824</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2026-05-31T21:39:12</td>
+        <td>2026-08-29T21:41:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>26787008935</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3</td>
+        <td>2026-05-31T21:39:12</td>
+        <td>2026-08-29T21:41:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>26787376238</code></td>
+        <td><code>example.com</code></td>
+        <td>C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3</td>
+        <td>2026-05-31T21:39:00</td>
+        <td>2026-08-29T21:41:26</td>
+      </tr>
+      
+      <tr>
+        <td><code>22625564176</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-11-20T00:00:00</td>
+        <td>2026-11-20T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>22625582522</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-11-20T00:00:00</td>
+        <td>2026-11-20T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>22648245559</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-11-21T00:00:00</td>
+        <td>2026-11-21T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>22648264889</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-11-21T00:00:00</td>
+        <td>2026-11-21T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>22853391369</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-12-02T00:00:00</td>
+        <td>2026-12-02T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>22853418213</code></td>
+        <td><code>example.com</code></td>
+        <td>C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36</td>
+        <td>2025-12-02T00:00:00</td>
+        <td>2026-12-02T23:59:59</td>
+      </tr>
+      
+      <tr>
+        <td><code>10570508844</code></td>
+        <td><code>as207960 test intermediate - example.com</code></td>
+        <td>C=GB, ST=Cymru, O=AS207960 Cyfyngedig, OU=AS207960 Department of Random Numbers, CN=AS207960 Test CA</td>
+        <td>2021-08-31T15:55:23</td>
+        <td>2031-08-29T15:55:23</td>
+      </tr>
+      
+      <tr>
+        <td><code>8506962125</code></td>
+        <td><code>example.com</code></td>
+        <td>Issuer Not Found</td>
+        <td>2023-01-27T01:21:18</td>
+        <td>2033-01-24T01:21:18</td>
+      </tr>
+      
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>Shodan hosts (0)</h2>
+    <p class="empty">No Shodan host data (no key, or no indexed hosts).</p>
+  </section>
+
+  
+  <section>
+    <h2>Source notes</h2>
+    <table>
+      <tr><th>Source</th><th>Status</th><th>Detail</th></tr>
+      
+      
+      <tr><td>virustotal</td><td class="skip">skipped</td><td>no VIRUSTOTAL_API_KEY configured</td></tr>
+      
+      <tr><td>shodan</td><td class="skip">skipped</td><td>no SHODAN_API_KEY configured</td></tr>
+      
+    </table>
+  </section>
+  
+</main>
+<footer>
+  Generated by osintrecon &middot; For authorized, educational use only.
+  Run only against assets you own or are permitted to test.
+</footer>
+</body>
+</html>
