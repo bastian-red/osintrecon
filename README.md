@@ -8,11 +8,11 @@ It demonstrates multi-API integration, concurrent automation, graceful error
 handling, and report generation.
 
 ```
- DNS ─┐
- WHOIS─┤
- crt.sh┼─► aggregator (concurrent, dedup, error isolation) ─► HTML + JSON report
- VT   ─┤
-Shodan─┘
+ DNS   ─┐
+ WHOIS ─┤
+ crt.sh ┼─► aggregator (concurrent, dedup, error isolation) ─► HTML + JSON report
+ VT    ─┤
+Shodan ─┘
 ```
 
 ## ⚠️ Scope and legal notice
