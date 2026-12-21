@@ -18,9 +18,7 @@ from osintrecon.models import Subdomain
 _MAX_WORKERS = 20
 
 
-def resolve_subdomains(
-    subdomains: list[Subdomain], config: Config
-) -> list[Subdomain]:
+def resolve_subdomains(subdomains: list[Subdomain], config: Config) -> list[Subdomain]:
     """Populate ``resolved_ips`` for each subdomain (in place) and return it."""
     if not subdomains:
         return subdomains

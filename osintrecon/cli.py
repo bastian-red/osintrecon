@@ -38,7 +38,10 @@ def _version_callback(value: bool) -> None:
 @app.callback()
 def main(
     _version: bool = typer.Option(
-        False, "--version", callback=_version_callback, is_eager=True,
+        False,
+        "--version",
+        callback=_version_callback,
+        is_eager=True,
         help="Show version and exit.",
     ),
 ) -> None:
@@ -48,26 +51,21 @@ def main(
 @app.command()
 def recon(
     domain: str = typer.Argument(..., help="Target domain, e.g. example.com"),
-    output: Path = typer.Option(
-        Path("out"), "--output", "-o", help="Directory for report files."
-    ),
+    output: Path = typer.Option(Path("out"), "--output", "-o", help="Directory for report files."),
     formats: str = typer.Option(
-        "html,json", "--format", "-f",
+        "html,json",
+        "--format",
+        "-f",
         help="Comma-separated report formats: html, json.",
     ),
     resolve: bool = typer.Option(
-        False, "--resolve",
+        False,
+        "--resolve",
         help="Resolve A records for each discovered subdomain (slower).",
     ),
-    no_vt: bool = typer.Option(
-        False, "--no-vt", help="Disable the VirusTotal source."
-    ),
-    no_shodan: bool = typer.Option(
-        False, "--no-shodan", help="Disable the Shodan source."
-    ),
-    no_whois: bool = typer.Option(
-        False, "--no-whois", help="Disable the WHOIS source."
-    ),
+    no_vt: bool = typer.Option(False, "--no-vt", help="Disable the VirusTotal source."),
+    no_shodan: bool = typer.Option(False, "--no-shodan", help="Disable the Shodan source."),
+    no_whois: bool = typer.Option(False, "--no-whois", help="Disable the WHOIS source."),
 ) -> None:
     """Run reconnaissance against DOMAIN and write a unified report."""
     domain = domain.strip().lower().strip(".")
@@ -103,9 +101,7 @@ def recon(
         task = progress.add_task("Querying sources...", total=total)
 
         def _on_done(source_name: str) -> None:
-            progress.update(
-                task, advance=1, description=f"Finished [bold]{source_name}[/bold]"
-            )
+            progress.update(task, advance=1, description=f"Finished [bold]{source_name}[/bold]")
 
         result = run_recon(domain, config, progress_callback=_on_done)
 

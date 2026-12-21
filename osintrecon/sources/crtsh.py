@@ -51,9 +51,7 @@ def _parse(entries: list[dict], domain: str, source_name: str) -> SourceResult:
             )
         )
 
-    subdomains = [
-        Subdomain(name=name, sources={source_name}) for name in sorted(names)
-    ]
+    subdomains = [Subdomain(name=name, sources={source_name}) for name in sorted(names)]
     return SourceResult(subdomains=subdomains, certificates=certificates)
 
 

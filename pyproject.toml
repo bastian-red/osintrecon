@@ -7,7 +7,7 @@ name = "osintrecon"
 version = "0.1.0"
 description = "Educational OSINT reconnaissance tool: subdomains, DNS, WHOIS, certificate transparency and host data with unified HTML/JSON reports."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "bastian.red" }]
 keywords = ["osint", "recon", "dns", "whois", "subdomains", "security"]
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1", "responses==0.26.1"]
+dev = ["pytest==9.1.1", "responses==0.26.1", "ruff==0.17.8", "mypy==2.5.0"]
 
 [project.scripts]
 osintrecon = "osintrecon.cli:app"
@@ -36,3 +36,23 @@ include = ["osintrecon*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# ruff format owns line length; what it cannot wrap is string literals and URLs.
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer declares CLI parameters through call defaults; they are immutable markers.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+exclude = ['^\.venv/', '^tests/', '^samples/']

@@ -11,12 +11,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Optional
 
-try:  # python-dotenv is a hard dependency, but keep config importable without it.
-    from dotenv import load_dotenv
-except ImportError:  # pragma: no cover - defensive only
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-
+from dotenv import load_dotenv  # a declared dependency (pyproject.toml)
 
 USER_AGENT = "osintrecon/0.1 (+https://github.com/; educational OSINT tool)"
 DEFAULT_HTTP_TIMEOUT = 20.0

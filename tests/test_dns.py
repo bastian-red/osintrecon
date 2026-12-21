@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import dns.resolver
-import pytest
 
 from osintrecon.sources.dns_records import DnsSource
 

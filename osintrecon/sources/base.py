@@ -61,9 +61,7 @@ class Source(abc.ABC):
         skip_reason = self.available()
         if skip_reason is not None:
             kind = "skipped" if skip_reason != "disabled by user" else "skipped"
-            return SourceResult(
-                error=SourceError(source=self.name, message=skip_reason, kind=kind)
-            )
+            return SourceResult(error=SourceError(source=self.name, message=skip_reason, kind=kind))
         try:
             return self.collect(domain)
         except Exception as exc:  # noqa: BLE001 - sources must degrade gracefully

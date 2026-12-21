@@ -1,5 +1,7 @@
 # osintrecon
 
+[![CI](https://github.com/bastian-red/osintrecon/actions/workflows/ci.yml/badge.svg)](https://github.com/bastian-red/osintrecon/actions/workflows/ci.yml)
+
 A small, modular **OSINT reconnaissance tool** for domains. It gathers public
 information from several sources, deduplicates and merges the results, and
 produces a single unified report in **HTML** and **JSON**.

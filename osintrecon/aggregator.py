@@ -37,9 +37,7 @@ def run_recon(
 
     max_workers = max(1, len(instances))
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        futures = {
-            executor.submit(inst.run, domain): inst for inst in instances
-        }
+        futures = {executor.submit(inst.run, domain): inst for inst in instances}
         for future in as_completed(futures):
             inst = futures[future]
             partial = future.result()

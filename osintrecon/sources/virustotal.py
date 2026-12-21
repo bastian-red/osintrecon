@@ -54,7 +54,5 @@ class VirusTotalSource(Source):
             url = payload.get("links", {}).get("next")
             params = None  # the "next" link already encodes pagination params
 
-        subdomains = [
-            Subdomain(name=name, sources={self.name}) for name in sorted(names)
-        ]
+        subdomains = [Subdomain(name=name, sources={self.name}) for name in sorted(names)]
         return SourceResult(subdomains=subdomains)

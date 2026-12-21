@@ -39,9 +39,7 @@ class DnsSource(Source):
         return SourceResult(dns=records)
 
     @staticmethod
-    def _query(
-        resolver: dns.resolver.Resolver, domain: str, rdtype: str
-    ) -> list[str]:
+    def _query(resolver: dns.resolver.Resolver, domain: str, rdtype: str) -> list[str]:
         try:
             answers = resolver.resolve(domain, rdtype)
         except (

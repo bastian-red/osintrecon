@@ -24,9 +24,7 @@ class DnsRecords:
     soa: list[str] = field(default_factory=list)
 
     def is_empty(self) -> bool:
-        return not any(
-            (self.a, self.aaaa, self.mx, self.ns, self.txt, self.cname, self.soa)
-        )
+        return not any((self.a, self.aaaa, self.mx, self.ns, self.txt, self.cname, self.soa))
 
 
 @dataclass
@@ -100,10 +98,7 @@ class ReconResult:
 
 def _to_serializable(value: Any) -> Any:
     if dataclasses.is_dataclass(value) and not isinstance(value, type):
-        return {
-            f.name: _to_serializable(getattr(value, f.name))
-            for f in dataclasses.fields(value)
-        }
+        return {f.name: _to_serializable(getattr(value, f.name)) for f in dataclasses.fields(value)}
     if isinstance(value, dict):
         return {k: _to_serializable(v) for k, v in value.items()}
     if isinstance(value, (set, frozenset)):
