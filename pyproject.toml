@@ -12,18 +12,18 @@ license = { text = "MIT" }
 authors = [{ name = "bastian.red" }]
 keywords = ["osint", "recon", "dns", "whois", "subdomains", "security"]
 dependencies = [
-    "typer==0.26.8",
+    "typer==0.29.4",
     "rich==15.0.0",
     "requests==2.34.2",
-    "dnspython==2.8.0",
+    "dnspython==2.9.2",
     "python-whois==0.9.6",
     "shodan==1.31.0",
     "Jinja2==3.1.6",
-    "python-dotenv==1.2.2",
+    "python-dotenv==1.2.4",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1", "responses==0.26.1", "ruff==0.17.8", "mypy==2.5.0"]
+dev = ["pytest==9.2.0", "responses==0.26.3", "ruff==0.17.8", "mypy==2.5.0"]
 
 [project.scripts]
 osintrecon = "osintrecon.cli:app"
