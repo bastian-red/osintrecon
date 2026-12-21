@@ -1,8 +1,8 @@
-typer==0.26.8
+typer==0.29.1
 rich==15.0.0
 requests==2.34.2
 dnspython==2.8.0
 python-whois==0.9.6
 shodan==1.31.0
 Jinja2==3.1.6
-python-dotenv==1.2.2
+python-dotenv==1.2.4
