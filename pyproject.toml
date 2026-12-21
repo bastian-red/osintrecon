@@ -7,7 +7,7 @@ name = "osintrecon"
 version = "0.1.0"
 description = "Educational OSINT reconnaissance tool: subdomains, DNS, WHOIS, certificate transparency and host data with unified HTML/JSON reports."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "bastian.red" }]
 keywords = ["osint", "recon", "dns", "whois", "subdomains", "security"]
@@ -39,7 +39,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
@@ -51,7 +51,7 @@ ignore = ["E501"]
 extend-immutable-calls = ["typer.Argument", "typer.Option"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 ignore_missing_imports = true
 warn_redundant_casts = true
 warn_unused_ignores = true
