@@ -130,6 +130,8 @@ Options:
 | `--no-whois`        | Disable the WHOIS source.                              |
 | `--version`         | Print version and exit.                                |
 
+![The HTML report for example.com: summary counts, DNS records and WHOIS](assets/report.png)
+
 ### Example output
 
 A console summary is printed, and reports are written to disk. See
